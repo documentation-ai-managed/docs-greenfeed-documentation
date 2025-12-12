@@ -1,0 +1,118 @@
+---
+title: Quickstart Guide
+description: Step-by-step instructions to set up and start using Greenfeed in minutes.
+---
+
+## Overview
+
+Get started with Greenfeed quickly. Follow these steps to create an account, configure your workspace, add your first feed, and navigate the dashboard. You complete setup in under 5 minutes.
+
+<Callout kind="tip">
+  Use a strong password during account creation. Enable two-factor authentication (2FA) immediately after login for added security.
+</Callout>
+
+## Create an Account and Log In
+
+Begin by signing up for a free Greenfeed account.
+
+<Steps>
+  <Step title="Visit Greenfeed" icon="globe">
+    Open your browser and go to `https://app.greenfeed.com`.
+  </Step>
+  <Step title="Sign Up" icon="user-plus">
+    Click **Sign Up**. Enter your email, create a password, and verify your email address.
+  </Step>
+  <Step title="Log In" icon="log-in">
+    Return to the login page. Enter your credentials to access the dashboard.
+  </Step>
+</Steps>
+
+For different platforms, use these tailored instructions:
+
+<Tabs>
+  <Tab title="Web Browser" icon="globe">
+    Use Chrome, Firefox, or Safari. Clear cookies if you encounter login issues.
+  </Tab>
+  <Tab title="Mobile App" icon="smartphone">
+    Download from App Store or Google Play. Scan the QR code on the web dashboard for seamless sync.
+  </Tab>
+  <Tab title="Desktop App" icon="monitor">
+    Install from `https://greenfeed.com/download`. Log in with the same credentials.
+  </Tab>
+</Tabs>
+
+## Initial Configuration
+
+Set up your workspace preferences right after login.
+
+Customize your dashboard theme and notifications:
+
+<CodeGroup tabs="JSON,CLI">
+  ```json
+  {
+    "theme": "dark",
+    "notifications": {
+      "email": true,
+      "push": true
+    },
+    "timezone": "UTC"
+  }
+  ```
+  ```bash
+  greenfeed config set theme dark
+  greenfeed config set notifications.email true
+  greenfeed config set timezone UTC
+  ```
+</CodeGroup>
+
+<Callout kind="info">
+  Save your configuration file as `{config.json}` in your home directory. Restart the app to apply changes.
+</Callout>
+
+## Set Up Your First Feed
+
+Add a feed source to start aggregating content.
+
+<Steps>
+  <Step title="Navigate to Feeds" icon="rss">
+    Click **Feeds** in the sidebar.
+  </Step>
+  <Step title="Add Feed" icon="plus">
+    Select **Add New Feed**. Paste a URL like `https://example.com/rss.xml`.
+  </Step>
+  <Step title="Configure" icon="settings">
+    Set update frequency to every `{15m}`. Name it "News Feed" and save.
+  </Step>
+  <Step title="Verify" icon="check-circle">
+    Refresh the page. New items appear in your dashboard.
+  </Step>
+</Steps>
+
+## Basic Navigation
+
+Explore the interface with these key sections:
+
+<Columns cols={3}>
+  <Card title="Dashboard" icon="home" href="/docs/dashboard">
+    View aggregated feeds and recent updates at a glance.
+  </Card>
+  <Card title="Feeds" icon="rss" href="/docs/feeds">
+    Manage sources, refresh manually, or archive old feeds.
+  </Card>
+  <Card title="Settings" icon="settings" href="/docs/settings">
+    Adjust preferences, API integrations, and export data.
+  </Card>
+</Columns>
+
+<Expandable title="Advanced: API Integration" default-open="false">
+  Connect external services using your API key:
+
+  ```javascript
+  const greenfeed = new GreenfeedClient({ apiKey: 'YOUR_API_KEY' });
+  await greenfeed.feeds.add('https://news.example.com/rss');
+  ```
+
+  Find your `{API_KEY}` in **Settings > API**.
+</Expandable>
+
+Your Greenfeed setup is complete. Start curating content and explore more features in the documentation.

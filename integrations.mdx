@@ -1,0 +1,171 @@
+---
+title: Integrations and Extensions
+description: How to connect Greenfeed with third-party services to enhance your workflow.
+---
+
+## Overview
+
+Connect Greenfeed to RSS feeds, social media platforms, and custom APIs to automate content curation and streamline your workflow. You gain access to real-time updates from diverse sources without manual intervention. Use the built-in integration tools or extend functionality via webhooks and the REST API.
+
+## Popular Integrations
+
+Greenfeed supports seamless connections to common services. Start with these pre-built options to import feeds and notifications quickly.
+
+<Columns cols={3}>
+  <Card title="RSS Feeds" icon="rss" href="/docs/rss-setup">
+    Pull content from any RSS source like news sites or blogs. Supports full-text parsing and categorization.
+  </Card>
+  <Card title="Social Media" icon="twitter" href="/docs/social-import">
+    Integrate Twitter, Mastodon, or Reddit to capture posts matching your keywords automatically.
+  </Card>
+  <Card title="Slack & Teams" icon="message-circle" href="/docs/messaging">
+    Send curated feeds directly to channels for team updates and alerts.
+  </Card>
+</Columns>
+
+## API Connections
+
+Use the Greenfeed REST API to build custom integrations. Authenticate with a bearer token and interact with endpoints for feeds and sources.
+
+<Request tabs="JavaScript,cURL" show-lines="true">
+  ```javascript
+  const response = await fetch('https://api.greenfeed.com/v1/feeds', {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${YOUR_API_KEY}`,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      url: 'https://example.com/rss',
+      category: 'news'
+    })
+  });
+  ```
+  ```bash
+  curl -X POST https://api.greenfeed.com/v1/feeds \
+    -H "Authorization: Bearer YOUR_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d '{
+      "url": "https://example.com/rss",
+      "category": "news"
+    }'
+  ```
+</Request>
+
+<Response tabs="200">
+  ```json
+  {
+    "id": "feed_abc123",
+    "status": "active",
+    "url": "https://example.com/rss",
+    "category": "news"
+  }
+  ```
+</Response>
+
+<ParamField path="id" param-type="string" required="true">
+  Unique feed identifier.
+</ParamField>
+
+<ParamField query="token" param-type="string" required="true">
+  Your API authentication token.
+</ParamField>
+
+## Webhook Setup
+
+Set up webhooks to receive real-time events like new feed items or source updates. Follow these steps to configure one.
+
+<Steps>
+  <Step title="Generate Webhook URL" icon="link">
+    Navigate to your dashboard > Integrations > Webhooks. Click "Create New".
+  </Step>
+  <Step title="Configure Events" icon="settings">
+    Select events: `feed.updated`, `item.new`. Enter your endpoint URL.
+  </Step>
+  <Step title="Test and Activate" icon="play">
+    Send a test payload. Verify receipt, then enable the webhook.
+
+    ```bash
+    curl -X POST https://your-domain.com/webhook \
+      -H "X-Greenfeed-Signature: v1,abc123signature" \
+      -d '{
+        "event": "item.new",
+        "data": {
+          "title": "New Article",
+          "url": "https://example.com/article"
+        }
+      }'
+    ```
+  </Step>
+</Steps>
+
+## Platform-Specific Guides
+
+Choose your platform for tailored setup instructions.
+
+<Tabs>
+  <Tab title="Node.js" icon="nodejs">
+    <CodeGroup tabs="npm,yarn">
+      ```bash
+      npm install greenfeed-sdk
+      ```
+      ```bash
+      yarn add greenfeed-sdk
+      ```
+    </CodeGroup>
+
+    ```javascript
+    import { Greenfeed } from 'greenfeed-sdk';
+    const client = new Greenfeed({ apiKey: 'YOUR_API_KEY' });
+    await client.feeds.create({ url: 'https://news.ycombinator.com/rss' });
+    ```
+  </Tab>
+  <Tab title="Python" icon="python">
+    ```bash
+    pip install greenfeed
+    ```
+
+    ```python
+    from greenfeed import Greenfeed
+    client = Greenfeed(api_key="YOUR_API_KEY")
+    client.feeds.create(url="https://news.ycombinator.com/rss")
+    ```
+  </Tab>
+</Tabs>
+
+## Best Practices
+
+Follow these guidelines to ensure reliable integrations.
+
+<Callout kind="tip">
+  Always validate incoming payloads using HMAC signatures to prevent tampering. Test webhooks under load before production.
+</Callout>
+
+| Practice              | Why It Matters                     | Example                          |
+|-----------------------|------------------------------------|----------------------------------|
+| Use categories        | Organizes feeds automatically     | `news`, `tech`, `sports`        |
+| Rotate API keys       | Enhances security                 | Generate new keys monthly       |
+| Monitor rate limits   | Avoids throttling                 | `<1000` requests per hour       |
+| Retry failed events   | Ensures no data loss              | Exponential backoff             |
+
+<Expandable title="Advanced: Custom Headers" default-open="false">
+  Add custom headers to requests for advanced auth.
+
+  ```javascript
+  headers: {
+    'X-Custom-Header': 'your-value',
+    'Authorization': `Bearer ${YOUR_API_KEY}`
+  }
+  ```
+</Expandable>
+
+```mermaid
+sequenceDiagram
+  participant U as User/Source
+  participant G as Greenfeed
+  participant W as Your Webhook
+  U->>G: New Content
+  G->>W: POST Event Payload
+  W->>W: Process & Acknowledge
+  Note over G,W: Signed Payload
+```

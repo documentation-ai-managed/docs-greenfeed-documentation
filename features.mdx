@@ -1,0 +1,130 @@
+---
+title: Core Features
+description: Detailed exploration of Greenfeed's main functionalities for managing and curating feeds.
+---
+
+## Overview
+
+Greenfeed empowers you to aggregate, filter, curate, and analyze content feeds efficiently. You centralize sources from RSS, APIs, and social platforms into unified streams. Built-in tools handle deduplication, relevance scoring, and real-time updates, saving you hours on manual management. Customize interfaces and workflows to match your needs, then gain actionable insights from comprehensive analytics.
+
+<Columns cols={2}>
+  <Card title="Feed Aggregation" icon="rss" href="/docs/aggregation">
+    Pull content from multiple sources with automatic parsing and merging.
+  </Card>
+  <Card title="Smart Filtering" icon="filter" href="/docs/filtering">
+    Apply rules to prioritize high-quality, relevant items.
+  </Card>
+  <Card title="Curation Tools" icon="edit-3" href="/docs/curation">
+    Organize and refine feeds with tagging and scheduling.
+  </Card>
+  <Card title="Analytics Dashboard" icon="bar-chart-3" href="/docs/analytics">
+    Track engagement metrics and optimize performance.
+  </Card>
+</Columns>
+
+## Feed Aggregation and Filtering
+
+Aggregate feeds from diverse sources like RSS, Atom, or JSON APIs. Greenfeed normalizes formats and removes duplicates based on content hash.
+
+<Steps>
+  <Step title="Add Sources" icon="plus">
+    Navigate to the Sources dashboard and enter RSS URLs or API endpoints.
+
+    ```bash
+    curl -X POST https://api.greenfeed.com/sources \
+      -H "Authorization: Bearer YOUR_API_KEY" \
+      -d '{"urls": ["https://example.com/rss", "https://news.api/rss"]}'
+    ```
+  </Step>
+  <Step title="Configure Filters" icon="sliders">
+    Set rules for keywords, dates, and domains.
+
+    <CodeGroup tabs="JavaScript,Python">
+      ```javascript
+      const filter = {
+        keywords: ["tech", "AI"],
+        excludeDomains: ["spam-site.com"],
+        minScore: 0.8
+      };
+      await greenfeed.setFilters("feed-123", filter);
+      ```
+      ```python
+      filter_config = {
+          "keywords": ["tech", "AI"],
+          "exclude_domains": ["spam-site.com"],
+          "min_score": 0.8
+      }
+      greenfeed.set_filters("feed-123", filter_config)
+      ```
+    </CodeGroup>
+  </Step>
+  <Step title="Preview and Activate" icon="eye">
+    Review filtered results before going live.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use relevance scoring (`<0.5` to `>0.9`) to fine-tune feeds dynamically.
+</Callout>
+
+## Content Curation Tools
+
+Curate feeds with tagging, scheduling, and collaborative editing. Assign labels like `urgent` or `review` for team workflows.
+
+<Tabs>
+  <Tab title="Solo Curation" icon="user">
+    Drag items to curate lists and set publication schedules.
+  </Tab>
+  <Tab title="Team Collaboration" icon="users">
+    Share feeds with role-based permissions.
+
+    ```javascript
+    await greenfeed.shareFeed("feed-123", {
+      users: ["user@team.com"],
+      permissions: "editor"
+    });
+    ```
+  </Tab>
+</Tabs>
+
+## Customization Options
+
+Tailor Greenfeed to your brand with themes, layouts, and widgets. Embed customizable players on your site.
+
+<Expandable title="Advanced Theming" default-open="false">
+
+  Override CSS variables:
+
+  ```css
+  :root {
+    --primary-color: #6eac74;
+    --feed-card-radius: 12px;
+  }
+  ```
+
+</Expandable>
+
+## Analytics and Insights
+
+Monitor feed performance with detailed metrics. Track opens, clicks, and engagement rates.
+
+| Metric          | Description                          | Benchmark     |
+|-----------------|--------------------------------------|---------------|
+| Open Rate       | Percentage of delivered items opened | `>25%`       |
+| Click-Through   | Clicks per opened item               | `>5%`        |
+| Bounce Rate     | Items unread after preview           | `<10%`       |
+| Top Sources     | Highest performing feeds             | N/A          |
+
+<Callout kind="success">
+  Export reports as CSV for deeper analysis in tools like Google Sheets.
+</Callout>
+
+```mermaid
+graph LR
+    A[Sources] --> B[Aggregator]
+    B --> C[Filters]
+    C --> D[Curated Feed]
+    D --> E[Analytics]
+```
+
+Integrate analytics via webhooks for real-time alerts on key thresholds.

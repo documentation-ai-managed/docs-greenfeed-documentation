@@ -1,0 +1,144 @@
+---
+title: Changelog
+description: Version history and updates for Greenfeed, highlighting new features and improvements.
+---
+
+## Overview
+
+Greenfeed tracks your updates with real-time feeds and customizable dashboards. Review the latest releases below to see new features, improvements, and bug fixes. You upgrade easily using the CLI or package managers.
+
+<Columns cols={3}>
+  <Card title="Latest: v1.2.0" icon="zap" href="#v120">
+    Real-time notifications and performance boosts.
+  </Card>
+  <Card title="v1.1.0" icon="trending-up" href="#v110">
+    Enhanced analytics and team sharing.
+  </Card>
+  <Card title="v1.0.0" icon="rocket" href="#v100">
+    Initial stable release with core feed management.
+  </Card>
+</Columns>
+
+## Recent Releases
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement", "bugfix"]}>
+
+## New Features
+
+- Added real-time notifications for feed updates.
+- Introduced dashboard widgets for custom metrics.
+
+## Improvements
+
+- Optimized feed parsing speed by 40%.
+- Enhanced mobile responsiveness.
+
+## Bug Fixes
+
+- Fixed duplicate entries in aggregated feeds.
+- Resolved authentication token refresh issues.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Team collaboration with shared feed libraries.
+- Advanced filtering by keywords and dates.
+
+## Improvements
+
+- Upgraded search with fuzzy matching.
+
+## Bug Fixes
+
+- Corrected export to CSV functionality.
+- Patched cross-origin request errors.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Core feed aggregation from RSS, Atom, and JSON sources.
+- Customizable dashboard with drag-and-drop panels.
+- User authentication via OAuth.
+
+## Breaking Changes
+
+- Updated configuration format to YAML.
+
+## Bug Fixes
+
+- Initial stability improvements.
+
+</Update>
+
+## Upgrading to v1.2.0
+
+Follow these steps to update Greenfeed. Backup your config file first.
+
+<Callout kind="tip">
+  Run `greenfeed doctor` before upgrading to check compatibility.
+</Callout>
+
+<Steps>
+  <Step title="Backup Config" icon="database">
+    Copy your `greenfeed.config.yaml` to a safe location.
+  </Step>
+  <Step title="Update Package" icon="download">
+    Use your preferred package manager.
+    
+    <CodeGroup tabs="npm,yarn">
+      ```bash
+      npm update greenfeed@latest
+      ```
+      ```bash
+      yarn upgrade greenfeed@latest
+      ```
+    </CodeGroup>
+  </Step>
+  <Step title="Migrate Config" icon="settings">
+    Review changes in the [migration guide](https://docs.greenfeed.com/migration).
+  </Step>
+  <Step title="Restart Service" icon="play">
+    ```bash
+    greenfeed restart
+    ```
+  </Step>
+</Steps>
+
+<Tabs>
+  <Tab title="Node.js" icon="nodejs">
+    Verify installation:
+    ```bash
+    npx greenfeed --version
+    ```
+  </Tab>
+  <Tab title="Docker" icon="docker">
+    Pull latest image:
+    ```bash
+    docker pull greenfeed/greenfeed:latest
+    ```
+  </Tab>
+</Tabs>
+
+## Upcoming Changes
+
+<ExpandableGroup>
+  <Expandable title="v1.3.0 Preview" default-open="false">
+
+    Plan to introduce AI-powered feed summarization and webhook integrations.
+
+    <Callout kind="info">
+      Provide feedback via GitHub issues.
+    </Callout>
+
+  </Expandable>
+</ExpandableGroup>
+
+<Callout kind="alert">
+  Monitor this changelog for security patches. Always use the latest version.
+</Callout>

@@ -1,0 +1,120 @@
+---
+title: Welcome to Greenfeed
+description: An overview of Greenfeed, its purpose, and key benefits for users seeking sustainable content feeds.
+---
+
+## What is Greenfeed?
+
+Greenfeed delivers curated, sustainable content feeds tailored for environmentally conscious users and developers. You access high-quality articles, videos, and resources focused on green tech, climate action, and eco-living. Built with sustainability in mind, Greenfeed minimizes carbon footprint through efficient APIs and edge-cached delivery.
+
+Our platform aggregates content from verified sustainable sources, ensuring every feed promotes positive environmental impact. Start building personalized feeds in minutes.
+
+<Callout kind="info">
+  Greenfeed prioritizes low-energy operations. All API calls use optimized compression and CDNs to reduce data transfer emissions.
+</Callout>
+
+## Core Features
+
+Greenfeed offers powerful tools to integrate sustainable content into your apps.
+
+<Columns cols={3}>
+  <Card title="Curated Feeds" icon="leaf" href="/docs/feeds">
+    Access pre-built feeds for topics like renewable energy and zero-waste living. Customize with filters for relevance.
+  </Card>
+  <Card title="Real-time Updates" icon="zap" href="/docs/updates">
+    Receive live content pushes via WebSockets. Stay current without polling.
+  </Card>
+  <Card title="Analytics Dashboard" icon="bar-chart-3" href="/docs/analytics">
+    Track engagement and carbon savings from your feeds.
+  </Card>
+</Columns>
+
+## Key Benefits
+
+- **Sustainability First**: Every feed reduces digital waste by serving only verified green content.
+- **Developer Friendly**: Simple REST APIs and SDKs for quick integration.
+- **Scalable**: Handle `<1M` requests per day with 99.9% uptime.
+- **Customizable**: Filter by region, language, and impact score.
+
+## Get Started in Minutes
+
+Follow these steps to launch your first Greenfeed integration.
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+    Create a free account at [app.greenfeed.com](https://app.greenfeed.com) and obtain your `{API_KEY}`.
+  </Step>
+  <Step title="Install SDK" icon="download">
+    Choose your platform and install the official SDK.
+    
+    <CodeGroup tabs="Node.js,Python,React">
+      ```bash
+      npm install @greenfeed/sdk
+      ```
+      ```bash
+      pip install greenfeed-sdk
+      ```
+      ```bash
+      npm install @greenfeed/react
+      ```
+    </CodeGroup>
+  </Step>
+  <Step title="Fetch Your First Feed" icon="play">
+    Use this example to retrieve a sustainable tech feed.
+    
+    <CodeGroup tabs="JavaScript,Python">
+      ```javascript
+      import { Greenfeed } from '@greenfeed/sdk';
+
+      const client = new Greenfeed({ apiKey: 'YOUR_API_KEY' });
+      const feed = await client.feeds.get('sustainable-tech');
+      console.log(feed.items);
+      ```
+      ```python
+      from greenfeed import Greenfeed
+
+      client = Greenfeed(api_key='YOUR_API_KEY')
+      feed = client.feeds.get('sustainable-tech')
+      print(feed.items)
+      ```
+    </CodeGroup>
+  </Step>
+</Steps>
+
+## Platform-Specific Setup
+
+<Tabs>
+  <Tab title="Web Apps" icon="globe">
+    Integrate with React or vanilla JS. Use the embed widget for zero-code setup.
+    
+    ```html
+    <script src="https://cdn.greenfeed.com/widget.js"></script>
+    <div id="greenfeed-feed" data-feed="sustainable-tech"></div>
+    ```
+  </Tab>
+  <Tab title="Mobile" icon="smartphone">
+    iOS and Android SDKs available. Add to your app for native performance.
+  </Tab>
+</Tabs>
+
+## Brand Guidelines
+
+Follow these rules to use Greenfeed branding correctly.
+
+<Expandable title="Color Palette & Usage" default-open="true">
+  Primary brand color: `#6eac74` (forest green).
+  
+  | Element       | Color       | Usage                  |
+  |---------------|-------------|------------------------|
+  | Primary       | `#6eac74`  | Buttons, accents       |
+  | Secondary     | `#4a7c5a`  | Hover states           |
+  | Background    | `#f8fbfa`  | Cards, sections        |
+  
+  Always use the primary color for calls-to-action. Avoid darkening beyond `>20%` opacity for accessibility.
+</Expandable>
+
+<Expandable title="Logo & Typography">
+  Download assets from [brand.greenfeed.com](https://brand.greenfeed.com). Use Inter font family for consistency.
+</Expandable>
+
+Ready to build? Dive into [Feeds API](/docs/api/feeds) next.
